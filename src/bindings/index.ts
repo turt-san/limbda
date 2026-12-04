@@ -1,6 +1,13 @@
 import { clamp } from '../utils/math'
 
 interface Thresholds {
+    left: number
+    right: number
+    top: number
+    bottom: number
+}
+
+interface ThresholdsOptions {
     left?: number
     right?: number
     top?: number
@@ -22,7 +29,7 @@ export class BindDragAnimation {
     bottom?
 
     constructor(
-        opts?: { moveThreshold?: number; movement?: boolean; debug?: boolean; thresholds?: Thresholds; max?: number; animateCircle?: boolean },
+        opts?: { moveThreshold?: number; movement?: boolean; debug?: boolean; thresholds?: ThresholdsOptions; max?: number; animateCircle?: boolean },
         callbacks?: { left?: () => void; right?: () => void; top?: () => void; bottom?: (score: number, released: boolean) => void },
     ) {
         this.animateCircle = opts?.animateCircle ?? false

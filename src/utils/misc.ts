@@ -12,7 +12,7 @@ class KeyValue {
     }
 }
 
-function deepPrint(obj: Object, name = '', recursionLevel = 1) {
+export function deepPrint(obj: Object, name = '', recursionLevel = 1) {
     const spacing = '    '.repeat(recursionLevel)
     const altspacing = '    '.repeat(recursionLevel - 1)
 
